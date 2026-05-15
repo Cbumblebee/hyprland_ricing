@@ -1,0 +1,136 @@
+/* Rosé Pine Palette */
+@define-color base            #191724;
+@define-color surface         #1f1d2e;
+@define-color overlay         #26233a;
+@define-color muted           #6e6a86;
+@define-color subtle          #908caa;
+@define-color text            #e0def4;
+@define-color love            #eb6f92;
+@define-color gold            #f6c177;
+@define-color rose            #ebbcba;
+@define-color pine            #31748f;
+@define-color foam            #9ccfd8;
+@define-color iris            #c4a7e7;
+@define-color highlightLow    #21202e;
+@define-color highlightMed    #403d52;
+@define-color highlightHigh   #524f67;
+
+
+* {
+    border: none;
+    font-family: "SF Pro Display", "JetBrainsMono Nerd Font Propo";
+    font-size: 12px;
+
+    /* Mandatory for every single element unless explicitly declared */
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/*global beige color: #f5f5dc*/
+
+window#waybar {
+    background: transparent;
+    color: @iris;
+}
+
+tooltip {
+  background: @base;
+}
+tooltip label {
+    color: @text;
+}
+
+#taskbar, #workspaces, .modules-center, .modules-right {
+    background: @base;
+    border-radius: 15px;
+    padding: 5 15px;
+}
+
+/* Individual modules padding */
+#clock,
+#network,
+#custom-mullvad,
+#pulseaudio,
+#backlight,
+#battery,
+#cpu,
+#memory,
+#bluetooth,
+#custom-power,
+#custom-nextcloud,
+#custom-notification,
+#tray {
+    margin: 0 10px;
+}
+
+#workspaces {
+    transition: all 1050ms ease-in-out;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+#workspaces button {
+    transition: all 200ms ease-in-out;
+    color: @subtle;
+    margin: 0 10px;
+    border-radius: 100px;
+}
+/*    background: linear-gradient(to bottom, rgb(255, 136, 255), rgb(172, 70, 255));*/
+#workspaces button.active {
+    min-width: 50px;
+    color: @base;
+    background: rgb(255, 136, 255);
+}
+
+#taskbar {
+    margin-left: 20px;
+    padding: 0 10px;
+}
+
+#taskbar button {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+/*Styling Battery*/
+/* Animation für das Blinken definieren */
+@keyframes blink {
+    0% { color: @love; }
+    50% { color: transparent; /* oder eine andere Warnfarbe wie white */ }
+    100% { color: @love; }
+}
+/* Orange unter 30%, außer beim Laden */
+#battery.warning:not(.charging) {
+    color: @gold;
+    background-color: transparent;
+}
+/* Rot blinkend unter 15%, außer beim Laden */
+#battery.critical:not(.charging) {
+    color: @love;
+    background-color: transparent;
+    animation: blink 1s infinite;
+}
+
+/* Styling Mullvad */
+#custom-mullvad.disconnected, #cpu.critical, #memory.critical {
+    color: @love; /* oder rot */
+}
+/* Styling Network */
+#network.disconnected, #cpu.warning, #memory.warning {
+    color: @gold;
+}
+
+/*Styling bluetooth*/
+#bluetooth, #nextcloud {
+    font-size: 14;
+    padding: 0;
+}
+
+/*Styling nextcloud*/
+#custom-nextcloud.error {
+    color: @love;
+}
+#custom-nextcloud.syncing, #custom-nextcloud.offline {
+    color: @gold;
+}

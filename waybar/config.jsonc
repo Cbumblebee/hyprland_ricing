@@ -1,0 +1,184 @@
+{
+    "layer": "top",
+    "margin-top": 4,
+    "margin-bottom": 4,
+    "margin-left": 4,
+    "margin-right": 4,
+    "modules-left": [
+        "hyprland/workspaces",
+        "wlr/taskbar"
+    ],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "network",
+        "custom/mullvad",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "cpu",
+        "memory",
+        "custom/nextcloud",
+        "bluetooth",
+        "custom/notification",
+        "custom/power"
+    ],
+    "battery": {
+        "interval": 5,
+        "format": "{capacity}% {icon}",
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        },
+        "states": {
+            "warning": 35,
+            "critical": 15  
+        }
+    },
+    "clock": {
+        "format": "{:%a, %d. %b  %H:%M}",
+        "format-alt": "{:%a, %d. %b  %H:%M}"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "0% ",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "󰋎",
+            "phone": "",
+            "phone-muted": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol &b",
+        "ignored-sinks": ["Easy Effects Sink"],
+        "tooltip": false
+    },
+    "network": {
+        "interface": "wlan0",
+        "format": "{ifname}",
+        "format-wifi": "{essid}-({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+        "format-disconnected": "Disconnected 󱚼", //An empty format will hide the module.
+        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+        "tooltip-format-ethernet": "{ifname} ",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50,
+        "on-click": "nmtui & disown"
+    },
+    "hyprland/workspaces": {
+        "format": "{name} {icon}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+                "*": 5
+        },
+        "format-icons": {
+            "1": "",
+            "2": "anki",
+            "3": "project",
+            "4": "seminar", 
+            "5": "tresh",
+            "default": "" // Hier nur noch das Icon ohne Zahl
+        }
+    },
+    "cpu": {
+        "interval": 3,
+        "format": "{}% ",
+        "max-length": 10,
+        "states": {
+            "warning": 50,
+            "critical": 80
+        },
+        "on-click": "plasma-systemmonitor"
+    },
+    "memory": {
+        "interval": 3,
+        "format": "{}% ",
+        "max-length": 10,
+        "states": {
+            "warning": 60,
+            "critical": 80
+        },
+        "on-click": "plasma-systemmonitor"
+    },
+    "hyprland/taskbar": {
+        "format": "{icon}",
+        "icon-size": 14,
+        "icon-theme": "Numix-Circle",
+        "tooltip-format": "{title}",
+        "on-click": "activate"
+    },
+    /*"format-connected": "{device_alias} 󰥰",
+        "format-connected-battery": "{device_alias} 󰥰 {device_battery_percentage}%",*/
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-connected": "󰥰",
+        "format-connected-battery": "󰥰",
+        "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "blueman-manager &",
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{percent}% {icon}",
+        "format-icons": ["󰹐", "󱩎", "󱩑", "󰛨"]
+    },
+    "custom/mullvad": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 3,
+        "exec": "~/.config/waybar/scripts/mullvad-status.sh",
+        "on-click": "~/.config/waybar/scripts/mullvad-menu.sh"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout",
+        "tooltip": false
+    },
+    "custom/nextcloud": {
+        "exec": "~/.config/waybar/scripts/nextcloud_status.sh",
+        "return-type": "json",
+        "interval": 1,
+        "format": "{icon}",
+        "format-icons": {
+            "offline": "󰅤",  // Cloud with slash
+            "syncing": "󱋖",  // Cloud with arrows
+            "error": "󰼯",    // Cloud with exclamation
+            "synced": "󱋌"    // Clean cloud
+        },
+        "on-click": "nextcloud &"
+    },
+    /* "tray": {
+        "icon-size": 16,
+        "spacing": 10,
+        "show-passive-items": true,
+        "icons": {
+            "blueman": "bluetooth",
+            "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        }
+    }, */
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    }
+}
