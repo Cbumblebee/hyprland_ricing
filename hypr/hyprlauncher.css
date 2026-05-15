@@ -1,0 +1,44 @@
+/* ~/.config/hypr/hyprlauncher.css */
+
+/* Define Rosé Pine Palette */
+@define-color base            #191724;
+@define-color surface         #1f1d2e;
+@define-color overlay         #26233a;
+@define-color text            #e0def4;
+@define-color love            #eb6f92;
+@define-color gold            #f6c177;
+@define-color rose            #ebbcba;
+@define-color pine            #31748f;
+@define-color iris            #c4a7e7;
+
+window {
+    background-color: @base;
+    color: @text;
+    border: 2px solid @iris;
+    border-radius: 15px;
+}
+
+#search-entry {
+    background-color: @surface;
+    color: @text;
+    margin: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid @overlay;
+}
+
+#element {
+    padding: 8px;
+    margin: 2px 10px;
+    border-radius: 6px;
+}
+
+#element:selected {
+    background-color: @overlay;
+    color: @rose;
+}
+
+#element-text {
+    font-family: "JetBrains Mono"; /* Or your preferred font */
+    font-size: 14px;
+}
